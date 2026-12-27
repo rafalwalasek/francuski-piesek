@@ -1,0 +1,66 @@
+/* Style strony głównej: do uzupełnienia */
+
+/* Strona główna: pierwszy ekran = nagłówek + baner + kafelki, bez przewijania (komputer).
+   Baner dostaje całe wolne miejsce (min. 10rem, max. 44rem). Wysokość nagłówka: --header-h, stopki: --footer-h (layout.css). */
+.home { max-width: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: calc(100vh - var(--header-h) - var(--footer-h)); min-height: calc(100svh - var(--header-h) - var(--footer-h)); }
+
+/* Hero: podział na pół, tekst i przyciski po lewej, zdjęcie (białe tło) po prawej. */
+.hero {
+  flex: 1 1 0; min-height: 16rem; max-height: 44rem; width: 100%; background: #fff; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: minmax(0, 1fr);
+}
+.hero__content { align-self: center; justify-self: end; max-width: 34rem; padding: 1rem 2rem; }
+.hero__img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: left center; }
+.hero__title { margin: 0; color: var(--granat); font-size: clamp(1.5rem, 2.8vw, 2.75rem); font-weight: 900; line-height: 1.15; }
+.hero__title span { display: block; color: var(--czerwien); }
+.hero__opis { margin-top: 1rem; font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.5; }
+.hero__opis p { margin: 0; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 0; }
+.hero__btn { padding: .65rem 1.5rem; background: var(--czerwien); border: 2px solid var(--czerwien); border-radius: 8px; color: #fff; font-weight: 700; text-decoration: none; }
+.hero__btn--outline { background: #fff; border-color: var(--granat); color: var(--granat); }
+.hero__btn:hover, .hero__btn:focus-visible { background: var(--granat); border-color: var(--granat); color: #fff; }
+
+/* Usługi: cztery kafelki; w tle wideo z kotem (tylko komputer), fallback: granat */
+.services { position: relative; overflow: hidden; flex: none; background: #0b2a7a; padding: .75rem 1rem; }
+.services__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.services__grid { position: relative; z-index: 1; }
+.services__pause {
+  position: absolute; right: .75rem; bottom: .5rem; z-index: 2; width: 2rem; height: 2rem; padding: 0;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  background: rgba(255, 255, 255, .9); border: 0; border-radius: 50%; color: var(--granat);
+}
+.services__pause[hidden] { display: none; }
+.services__pause svg { width: 1rem; height: 1rem; fill: currentColor; }
+.services__pause .ico-play { display: none; }
+.services__pause.is-paused .ico-play { display: block; }
+.services__pause.is-paused .ico-pause { display: none; }
+.services__grid {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 900px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem;
+}
+.service { display: flex; }
+/* Cały kafelek jest linkiem. Hover/fokus: czerwony pasek pod kafelkiem. */
+.service__link {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center;
+  min-height: 9.5rem; padding: .75rem;
+  background: #fff; border: 1px solid #d3dff3; border-radius: 10px; text-decoration: none; color: inherit;
+  box-shadow: 0 2px 8px rgba(0, 35, 149, .08), 0 0 0 0 var(--czerwien);
+  transition: box-shadow .2s;
+}
+.service__link:hover, .service__link:focus-visible {
+  box-shadow: 0 2px 8px rgba(0, 35, 149, .08), 0 6px 0 0 var(--czerwien);
+}
+.service__img { width: 44px; height: 44px; margin: 0; flex: none; }
+.service__title { margin: 0; color: var(--granat); font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+
+/* PRÓBA: film z kotem jako tło całego pierwszego ekranu, z przyciemnieniem */
+.home { position: relative; isolation: isolate; background: #0b2a7a; overflow: hidden; }
+.home::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 12, 50, .5); }
+.services__video { z-index: -2; }
+.hero { display: flex; align-items: center; justify-content: center; background: transparent; }
+.hero__content { max-width: 46rem; text-align: center; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, .7); }
+.hero__title, .hero__title span { color: #fff; }
+.hero__actions { justify-content: center; }
+.hero__btn { text-shadow: none; }
+.hero__btn--outline { background: #fff; border-color: #fff; color: var(--granat); }
+.services { position: static; overflow: visible; background: transparent; }

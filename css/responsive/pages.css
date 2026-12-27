@@ -1,0 +1,76 @@
+/* Responsywność podstron. Ładować PO pages.css. */
+
+/* O Firmie: na telefonie zdjęcie nad tekstem, na całą szerokość */
+@media (max-width: 700px) {
+  /* węższe boki flagi, żeby napis mieścił się na białym */
+  .section-title { font-size: 1.5rem; background: linear-gradient(90deg, var(--granat) 22%, #fff 22% 78%, var(--czerwien) 78%); }
+  .about__img { float: none; display: block; width: 100%; margin: 0 0 1.5rem; }
+}
+
+/* Hotel: na telefonie jedna kolumna, zdjęcie nad tekstem */
+@media (max-width: 700px) {
+  .row, .docs { grid-template-columns: 1fr; gap: 1rem; }
+  .row--reverse .row__img { order: 0; }
+  .row--box { padding: 1rem; }
+}
+
+@media (max-width: 700px) {
+  .checks { columns: 1; padding: 1rem; }
+}
+
+
+/* Galeria: 2 kolumny na telefonie, strzałki na dole */
+@media (max-width: 700px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .lightbox__prev, .lightbox__next { top: auto; bottom: 1rem; }
+}
+
+@media (max-width: 700px) {
+  .contact { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .kontakt .form { grid-template-columns: 1fr; }
+}
+
+/* Cennik na telefonie: węższe komórki, przykłady ras pod tabelą */
+@media (max-width: 700px) {
+  .pricing { font-size: .875rem; }
+  .pricing th, .pricing td { padding: .5rem .25rem; overflow-wrap: break-word; hyphens: auto; }
+  .pricing thead th:first-child { width: 37%; }
+  .pricing thead small { display: none; }
+  .pricing--other td { width: 30%; }
+  .breeds { display: block; list-style: none; margin: -.75rem 0 1.5rem; padding: 0; text-align: left; font-size: .8125rem; }
+}
+
+/* Kontakt na niskim ekranie laptopa: ciaśniejsze ramki, żeby zmieścić się bez przewijania */
+@media (min-width: 961px) and (max-height: 780px) {
+  .kontakt .contact__card { gap: .25rem; padding: .5rem 1.5rem; }
+  .kontakt .contact__list li { padding: .1rem 0; line-height: 1.25; }
+  .kontakt .social h3 { margin-bottom: .25rem; }
+  .kontakt .social__ico { width: 2.25rem; height: 2.25rem; }
+  .kontakt .form { gap: .25rem .75rem; padding: .5rem 1.5rem; }
+  .kontakt .form input { padding-block: .2rem; }
+  .kontakt .form textarea { flex-basis: 3rem; min-height: 3rem; height: 3rem; }
+}
+
+/* Mniejsze fonty: tablet */
+@media (max-width: 960px) {
+  .page-section { font-size: 1rem; padding-block: 2rem; }
+  .section-title { font-size: 1.75rem; padding: .75rem 0; }
+  .rule h3 { font-size: 1.375rem; }
+  .rule h4, .docs h3 { font-size: 1.0625rem; }
+  .pricing { font-size: 1rem; }
+}
+
+/* Mniejsze fonty: telefon (pola formularza zostają 16px, żeby iPhone nie przybliżał) */
+@media (max-width: 700px) {
+  .page-section { font-size: .9375rem; padding-block: 1.5rem; }
+  .section-title { font-size: 1.25rem; padding: .625rem 0; margin-bottom: 1rem; }
+  .rule { padding: 1rem; }
+  .rule h3 { font-size: 1.1875rem; }
+  .rule h4, .docs h3 { font-size: 1rem; }
+  .pricing { font-size: .8125rem; }
+  .breeds { font-size: .75rem; }
+  .btn { font-size: .9375rem; }
+}

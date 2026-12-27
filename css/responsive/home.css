@@ -1,0 +1,28 @@
+/* Responsywność: strona główna (breakpointy z home.css). Ładować PO home.css. */
+
+/* Usługi: 2 kolumny na tablecie, 1 na telefonie */
+@media (max-width: 960px) {
+  .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .services__grid { gap: .75rem; }
+  .service__link { min-height: 7rem; padding: .5rem; gap: .5rem; }
+  .service__img { width: 36px; height: 36px; }
+  .service__title { font-size: .9375rem; }
+}
+
+/* Poniżej 960 px (tablet, telefon): bez zasady „jeden ekran”, normalny przepływ */
+@media (max-width: 960px) {
+  /* Stopka zawsze przy dole ekranu: nadmiar wysokości dostaje baner */
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+  .home { flex: 1 0 auto; width: 100%; min-height: 0; }
+  .hero { display: flex; flex: 1 0 auto; height: auto; min-height: 0; max-height: none; }
+  .hero__content { padding: 2.5rem 1rem 1.5rem; }
+  .hero__title { font-size: 1.75rem; }
+  .hero__opis { font-size: 1rem; }
+  .hero__actions { justify-content: center; }
+  /* Film tylko za banerem (nie pod całą długą stroną), dół rozmyty w granat */
+  .services__video { bottom: auto; height: 34rem; -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+  .services__pause { top: .75rem; bottom: auto; }
+  .services { padding: 1.5rem 1rem; }
+}
