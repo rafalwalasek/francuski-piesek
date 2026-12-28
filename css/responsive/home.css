@@ -2,22 +2,49 @@
 
 @media (max-width: 960px) {
   .first { display: block; height: auto; min-height: 0; }
-  .hero__img { position: static; display: block; height: auto; aspect-ratio: 4 / 3; object-position: 30% 50%; }
-  .hero__content { position: static; transform: none; max-width: none; padding: 1rem; text-shadow: none; }
+  .hero { display: block; padding: 0; text-align: center; }
+  .hero__img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 50%; }
+  .hero__content { padding: 1rem; }
   .hero__title { margin-bottom: .75rem; font-size: 1.5rem; }
-  .hero__lead { font-size: 1.125rem; }
+  .hero__lead { margin-bottom: 1rem; font-size: 1.125rem; }
+  .hero__actions { justify-content: center; }
   .services { padding: 1rem 1rem 1.5rem; }
   .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Telefon (Android): film w swoich proporcjach, bez przycinania, tekst pod nim */
   .cat { aspect-ratio: auto; max-height: none; }
   .cat__video { position: static; display: block; aspect-ratio: 16 / 9; object-fit: contain; }
-  .cat__text { position: static; transform: none; width: auto; padding: 1.25rem 1rem 3.5rem; font-size: 1.0625rem; line-height: 1.5; }
+  .cat__content { position: static; width: auto; padding: 1.25rem 1rem 3.5rem; background: none; }
+  .cat__title { font-size: 1.375rem; }
+  .cat__text { font-size: 1.0625rem; line-height: 1.5; }
 }
 
 @media (max-width: 560px) {
   .services__grid { gap: .75rem; }
-  .service__link { min-height: 7rem; padding: .5rem; gap: .5rem; }
+  .service__link { padding: .75rem .5rem; }
   .service__img { width: 36px; height: 36px; }
   .service__title { font-size: .9375rem; }
+  .service__text { font-size: .8125rem; }
 }
+
+/* Telefon i tablet: napis pod zdjęciem */
+@media (max-width: 960px) {
+  .hero__img { position: static; object-position: 30% 50%; }
+  .hero__content { position: static; transform: none; width: auto; }
+  .hero__title, .hero__lead { text-shadow: none; }
+  .hero__title { font-size: 1.5rem; }
+}
+
+/* Telefon: mniejsze przyciski pod powitaniem */
+@media (max-width: 560px) {
+  .hero .action { padding: .4rem 1rem; font-size: .875rem; }
+}
+
+/* Telefon i tablet: film w tle, tekst wyśrodkowany na nim */
+@media (max-width: 960px) {
+  .cat { display: flex; align-items: center; justify-content: center; min-height: 22rem; }
+  .cat__video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 30% 50%; }
+  .cat__content { position: relative; inset: auto; width: 100%; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1.25rem 3.5rem; background: rgba(0, 0, 0, .5); }
+  .cat__text { max-width: 30rem; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+}
+@media (max-width: 960px) { .cat__text { max-width: 16rem; } }

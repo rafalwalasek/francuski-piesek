@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#002395">
   <title>Hotel dla zwierząt Francuski Piesek</title>
   <link rel="icon" type="image/png" href="img/favicon-270.png">
@@ -54,8 +55,12 @@
       <section class="hero" aria-label="Powitanie">
         <img class="hero__img" src="img/hero-piesek-walizka.jpg" width="1600" height="1140" alt="Pies w walizce">
         <div class="hero__content">
-          <h1 class="hero__title">Witaj na stronie Hotelu Francuski Piesek!</h1>
-          <p class="hero__lead">Zapraszamy do zapoznania się z Naszą Ofertą..</p>
+          <h1 class="hero__title">Witaj na stronie Hotelu <span class="hero__name">Francuski Piesek!</span></h1>
+          <p class="hero__lead">Zapraszamy do zapoznania się z Naszą Ofertą.</p>
+          <div class="hero__actions">
+            <a class="action action--primary" href="podstrony/o-firmie/index.html">O nas</a>
+            <a class="action" href="podstrony/cennik/index.html">Zobacz cennik</a>
+          </div>
         </div>
       </section>
 
@@ -65,24 +70,28 @@
           <a class="service__link" href="podstrony/hotel/index.html">
             <img class="service__img" src="img/ikony/tabliczka-hotel.png" width="64" height="64" alt="">
             <h2 class="service__title">Hotel dla <br>zwierzaków</h2>
+            <p class="service__text">Opieka nad psami, kotami i gryzoniami.</p>
           </a>
         </li>
         <li class="service">
           <a class="service__link" href="podstrony/groomer/index.html">
             <img class="service__img" src="img/ikony/nozyczki.png" width="64" height="64" alt="">
             <h2 class="service__title">Profesjonalny salon <br>pielęgnacji psów</h2>
+            <p class="service__text">Kąpiel, strzyżenie i trymowanie.</p>
           </a>
         </li>
         <li class="service">
           <a class="service__link" href="podstrony/hotel/index.html#swietlica">
             <img class="service__img" src="img/ikony/kosc.png" width="64" height="64" alt="">
             <h2 class="service__title">Świetlica dla <br>zwierząt</h2>
+            <p class="service__text">Dzienna opieka w godzinach 7–20.</p>
           </a>
         </li>
         <li class="service">
           <a class="service__link" href="podstrony/groomer/index.html#zabiegi">
             <img class="service__img" src="img/ikony/lapa.png" width="64" height="64" alt="">
             <h2 class="service__title">Fachowe zabiegi <br>higieniczne</h2>
+            <p class="service__text">Pielęgnacja uszu, oczu i pazurów.</p>
           </a>
         </li>
       </ul>
@@ -92,7 +101,9 @@
     <section class="cat" aria-label="O hotelu">
       <video class="cat__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
              data-src="video/video-kot.mov" data-type="video/mp4"></video>
-      <p class="cat__text">Francuski Piesek to nowoczesny oraz komfortowy hotel wraz z świetlicą i usługami groomerskimi dla zwierząt domowych z profesjonalną opieką nad psami, kotami, gryzoniami jak i innymi zwierzakami.</p>
+      <div class="cat__content">
+        <p class="cat__text">Francuski Piesek to nowoczesny oraz komfortowy hotel wraz z świetlicą i usługami groomerskimi dla zwierząt domowych z profesjonalną opieką nad psami, kotami, gryzoniami jak i innymi zwierzakami.</p>
+      </div>
       <button class="cat__pause" type="button" aria-label="Zatrzymaj animację w tle" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="ico-play" d="M8 5l11 7-11 7z"/></svg>
       </button>

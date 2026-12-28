@@ -72,3 +72,11 @@
 @media (max-width: 700px) {
   .page-section .paws--title .paws__text { padding: .75rem 0; font-size: 1.0625em; }
 }
+
+/* Kontakt na telefonie: dane wyśrodkowane, ikona nad tekstem */
+@media (max-width: 700px) {
+  .contact__info, .page-section .contact__info p { text-align: center; }
+  .contact__logo { margin-inline: auto; }
+  .contact__list li { flex-direction: column; gap: .5rem; }
+  .social ul { justify-content: center; }
+}

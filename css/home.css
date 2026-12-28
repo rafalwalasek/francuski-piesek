@@ -1,12 +1,18 @@
-/* Strona główna (układ ze starej strony): pies + kafelki na pierwszym ekranie, niżej film z kotem */
+/* Strona główna (układ ze starej strony): pies z powitaniem i kafelki na pierwszym ekranie, niżej film z kotem */
 .home { max-width: none; margin: 0; padding: 0; }
 .first { display: flex; flex-direction: column; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 34rem; }
 
-.hero { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-.hero__content { position: absolute; top: 50%; right: 12%; transform: translateY(-50%); max-width: 32rem; text-align: center; color: var(--czerwien); font-weight: 900; text-shadow: 0 0 12px rgba(0, 0, 0, .6); }
-.hero__title { font-weight: 900; margin: 0 0 2rem; font-size: clamp(1.5rem, 2.6vw, 2.75rem); line-height: 1.15; }
-.hero__lead { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.75rem); line-height: 1.15; }
+/* Dwie kolumny: zdjęcie psa i powitanie z przyciskami */
+.hero { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr); align-items: center; gap: 2rem; width: 100%; max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 0; }
+.hero__img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.hero__title { margin: 0 0 1rem; color: var(--granat); font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.15; }
+.hero__lead { margin: 0 0 1.75rem; font-size: 1.25rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.action { display: inline-block; padding: .75rem 1.75rem; border: 2px solid var(--granat); border-radius: 8px; color: var(--granat); font-weight: 700; text-decoration: none; transition: background-color .2s, color .2s; }
+.action:hover, .action:focus-visible { background: var(--granat); color: #fff; }
+.action--primary { border-color: var(--czerwien); background: var(--czerwien); color: #fff; }
+.action--primary:hover, .action--primary:focus-visible { border-color: var(--granat); }
 
 .services { flex: none; background: #fff; padding: 1rem; }
 .services__grid {
@@ -16,22 +22,26 @@
 .service { display: flex; }
 /* Cały kafelek jest linkiem. Hover/fokus: czerwony pasek pod kafelkiem. */
 .service__link {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; text-align: center;
-  min-height: 9.5rem; padding: .75rem;
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; text-align: center;
+  padding: .75rem;
   background: #fff; border: 1px solid #d3dff3; border-radius: 10px; text-decoration: none; color: inherit;
   box-shadow: 0 2px 8px rgba(0, 35, 149, .08), 0 0 0 0 var(--czerwien);
-  transition: box-shadow .2s;
+  transition: box-shadow .2s, transform .2s;
 }
 .service__link:hover, .service__link:focus-visible {
+  transform: translateY(-4px);
   box-shadow: 0 2px 8px rgba(0, 35, 149, .08), 0 6px 0 0 var(--czerwien);
 }
-.service__img { width: 44px; height: 44px; margin: 0; flex: none; }
+.service__img { width: 48px; height: 48px; margin: 0; flex: none; }
 .service__title { margin: 0; color: var(--granat); font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.service__text { margin: 0; font-size: .9375rem; line-height: 1.4; }
 
 /* Film z kotem: na komputerze w tle, tekst po prawej */
 .cat { position: relative; overflow: hidden; background: #111; aspect-ratio: 16 / 9; width: 100%; max-height: calc(100svh - var(--header-h)); }
 .cat__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cat__text { position: absolute; top: 50%; right: 6%; transform: translateY(-50%); width: min(30rem, 40%); margin: 0; color: #fff; text-align: center; font-size: clamp(1.125rem, 2.1vw, 2.25rem); font-weight: 900; line-height: 1.2; text-shadow: 0 2px 10px rgba(0, 0, 0, .8); }
+.cat__content { position: absolute; inset: 0 0 0 auto; display: flex; flex-direction: column; justify-content: center; width: 50%; padding: 1.5rem 6% 1.5rem 4rem; color: #fff; background: linear-gradient(to right, transparent, rgba(0, 0, 0, .7) 35%); }
+.cat__title { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-weight: 900; line-height: 1.15; }
+.cat__text { margin: 0; max-width: 30rem; font-size: 1.125rem; }
 .cat__pause {
   position: absolute; right: .75rem; bottom: .75rem; width: 2rem; height: 2rem; padding: 0;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
@@ -42,3 +52,81 @@
 .cat__pause .ico-play { display: none; }
 .cat__pause.is-paused .ico-play { display: block; }
 .cat__pause.is-paused .ico-pause { display: none; }
+
+/* Ikony w kafelkach wskakują po kolei po wejściu na stronę */
+@media (prefers-reduced-motion: no-preference) {
+  .service__img { animation: ikona-wskakuje .6s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+  .service:nth-child(1) .service__img { animation-delay: .3s; }
+  .service:nth-child(2) .service__img { animation-delay: .5s; }
+  .service:nth-child(3) .service__img { animation-delay: .7s; }
+  .service:nth-child(4) .service__img { animation-delay: .9s; }
+}
+@keyframes ikona-wskakuje { from { opacity: 0; transform: translateY(12px) scale(.3); } }
+
+/* Zdjęcie jak na starej stronie (napis na zdjęciu), tylko węższe */
+.hero { display: block; position: relative; max-width: 880px; padding: 0; overflow: hidden; }
+.hero .action:not(.action--primary):not(:hover):not(:focus-visible) { background: #fff; }
+.hero__img { position: absolute; inset: 0; object-fit: cover; object-position: 50% 55%; }
+.hero__content { position: absolute; top: 50%; right: 4%; transform: translateY(-50%); width: 46%; text-align: center; }
+.hero__title, .hero__lead { color: var(--czerwien); font-weight: 900; text-shadow: 0 0 12px rgba(0, 0, 0, .6); }
+.hero__title { font-size: clamp(1.5rem, 2.4vw, 2.125rem); }
+.hero__actions { justify-content: center; }
+@media (min-width: 961px) { .hero__content { right: 2%; width: 50%; } .hero__lead { font-size: 1.125rem; } }
+
+/* Większe zdjęcie, dosunięte pod menu; kafelki zaczynają się niżej */
+@media (min-width: 961px) {
+  .first { height: auto; min-height: 0; }
+  .hero { flex: none; max-width: 1100px; height: calc(100vh - var(--header-h) - 4rem); height: calc(100svh - var(--header-h) - 4rem); min-height: 30rem; }
+  .hero__img { object-position: 50% 40%; }
+}
+
+/* Góra walizki schowana pod menu: uszy psa tuż pod nagłówkiem (jak na starej stronie) */
+@media (min-width: 961px) {
+  .hero { height: auto; min-height: 0; aspect-ratio: 1100 / 440; width: 100%; }
+  .hero__img { object-position: 50% 68%; }
+}
+@media (min-width: 961px) { .hero { max-width: 1280px; } }
+@media (min-width: 961px) { .hero { aspect-ratio: 1100 / 396; } .hero__img { object-position: 50% 60.3%; } } /* ucięty dół zdjęcia, góra bez zmian */
+@media (min-width: 961px) { .hero { max-width: 1500px; } }
+
+/* Pierwszy ekran: większe kafelki, zdjęcie bierze resztę wysokości (przycinane od dołu) */
+@media (min-width: 961px) {
+  .first { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 36rem; }
+  .hero { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .hero__img { top: 0; bottom: auto; height: auto; margin-top: -21.26%; }
+  .services { padding: .75rem 1rem; }
+  .services__grid { max-width: 1200px; gap: 1.25rem; }
+  .service__link { padding: .875rem .75rem; }
+  .service__img { width: 60px; height: 60px; }
+  .service__title { font-size: 1.3125rem; }
+  .service__text { font-size: 1.0625rem; }
+}
+
+/* Powitanie i przyciski: granat i biel */
+.hero__title, .hero__lead { color: #fff; text-shadow: 0 2px 4px var(--granat), 0 0 14px var(--granat); }
+.hero .action { border-color: #fff; }
+.hero .action--primary { background: var(--granat); color: #fff; }
+.hero .action--primary:hover, .hero .action--primary:focus-visible { background: #fff; color: var(--granat); border-color: var(--granat); }
+.hero .action:not(.action--primary) { border-color: var(--granat); }
+/* telefon i tablet: napis leży na białym tle pod zdjęciem */
+@media (max-width: 960px) { .hero__title, .hero__lead { color: var(--granat); text-shadow: none; } }
+
+/* Trójkolor: białe tło, granatowy tekst, czerwona nazwa, pasek jak flaga */
+.hero__title, .hero__lead { color: var(--granat); text-shadow: none; }
+.hero__name { display: block; color: var(--czerwien); }
+.hero .action--primary { border-color: var(--granat); }
+@media (min-width: 961px) {
+  .hero__content { right: 6%; width: auto; max-width: 46%; padding: 1.75rem 2rem 1.5rem; background: linear-gradient(to right, var(--granat) 33.3%, #fff 33.3% 66.6%, var(--czerwien) 66.6%) top / 100% 8px no-repeat, rgba(255, 255, 255, .94); border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); }
+}
+@media (min-width: 961px) { .hero__content { width: 50%; max-width: 50%; right: 4%; background: linear-gradient(to right, var(--granat) 33.3%, #fff 33.3% 66.6%, var(--czerwien) 66.6%) top / 100% 8px no-repeat, rgba(255, 255, 255, .55); } }
+@media (min-width: 961px) { .hero__title { font-size: clamp(1.75rem, 2.9vw, 2.75rem); } .hero__lead { font-size: 1.375rem; } }
+
+/* Tekst przy kocie: wąska, wysoka kolumna przy prawej krawędzi, wyśrodkowana */
+@media (min-width: 961px) {
+  .cat__content { width: 40%; align-items: center; text-align: center; padding: 1.5rem 4% 1.5rem 3rem; }
+  .cat__title, .cat__text { max-width: 19rem; }
+  .cat__text { font-size: 1.25rem; line-height: 1.7; }
+}
+@media (min-width: 961px) { .cat__content { width: 46%; } .cat__text { max-width: 26rem; font-size: clamp(1.25rem, 2vw, 1.875rem); line-height: 1.6; } }
+@media (min-width: 961px) { .cat__content { width: 52%; background: linear-gradient(to right, transparent, rgba(0, 0, 0, .82) 35%); } .cat__text { max-width: 31rem; } }
+@media (min-width: 961px) { .cat__content { align-items: flex-end; padding-right: 5%; } .cat__text { max-width: 26rem; } }
