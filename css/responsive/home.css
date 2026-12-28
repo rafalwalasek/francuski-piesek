@@ -48,3 +48,11 @@
   .cat__text { max-width: 30rem; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
 }
 @media (max-width: 960px) { .cat__text { max-width: 16rem; } }
+
+/* Telefon i tablet: ikony wjeżdżają z boków ekranu (lewa kolumna z lewej, prawa z prawej) */
+@media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .services { overflow: hidden; }
+  .services--slide .service__img { animation: none; opacity: 0; transform: translateX(-60vw); transition: transform .8s ease-out .15s, opacity .8s ease-out .15s; }
+  .services--slide .service:nth-child(even) .service__img { transform: translateX(60vw); }
+  .services--slide .service.is-in .service__img { opacity: 1; transform: none; }
+}

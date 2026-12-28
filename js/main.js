@@ -30,3 +30,18 @@
   var el = document.querySelector('[data-year]');
   if (el) el.textContent = String(new Date().getFullYear());
 })();
+
+// Strona główna na telefonie: ikony w kafelkach wjeżdżają z boków po przewinięciu do nich
+(function () {
+  var services = document.querySelector('.services');
+  if (!services || !('IntersectionObserver' in window)) return;
+  services.classList.add('services--slide');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  services.querySelectorAll('.service').forEach(function (el) { observer.observe(el); });
+})();

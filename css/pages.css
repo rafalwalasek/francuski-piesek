@@ -129,3 +129,4 @@ html { scroll-behavior: smooth; }
 /* Dokumenty do pobrania między łapkami */
 .paws--docs { margin-top: 2rem; }
 .paws--docs .docs { flex: 1; margin: 0; }
+.form textarea { resize: none; }
