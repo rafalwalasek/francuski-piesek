@@ -50,24 +50,14 @@
   </header>
 
   <main class="home">
-      <video class="services__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-             data-src="video/video-kot.mov" data-type="video/mp4"></video>
-      <button class="services__pause" type="button" aria-label="Zatrzymaj animację w tle" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="ico-play" d="M8 5l11 7-11 7z"/></svg>
-      </button>
-    <section class="hero" aria-label="Powitanie">
-      <div class="hero__content">
-        <!-- NAGŁÓWEK NA BANERZE -->
-        <h1 class="hero__title">Witaj na stronie Hotelu <span>Francuski Piesek</span></h1>
-        <!-- OPIS NA BANERZE: tekst zmieniasz tutaj, wygląd w css/home.css (.hero__opis) -->
-        <div class="hero__opis">
-          <p>Hotel, świetlica i groomer w jednym miejscu. Zaopiekujemy się Twoim psem, kotem i gryzoniem.</p>
+    <div class="first">
+      <section class="hero" aria-label="Powitanie">
+        <img class="hero__img" src="img/hero-piesek-walizka.jpg" width="1600" height="1140" alt="Pies w walizce">
+        <div class="hero__content">
+          <h1 class="hero__title">Witaj na stronie Hotelu Francuski Piesek!</h1>
+          <p class="hero__lead">Zapraszamy do zapoznania się z Naszą Ofertą..</p>
         </div>
-        <p class="hero__actions">
-          <a class="hero__btn hero__btn--outline" href="podstrony/cennik/index.html">Zobacz cennik</a>
-        </p>
-      </div>
-    </section>
+      </section>
 
     <section class="services" aria-label="Nasze usługi">
       <ul class="services__grid">
@@ -96,6 +86,16 @@
           </a>
         </li>
       </ul>
+    </section>
+    </div>
+
+    <section class="cat" aria-label="O hotelu">
+      <video class="cat__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+             data-src="video/video-kot.mov" data-type="video/mp4"></video>
+      <p class="cat__text">Francuski Piesek to nowoczesny oraz komfortowy hotel wraz z świetlicą i usługami groomerskimi dla zwierząt domowych z profesjonalną opieką nad psami, kotami, gryzoniami jak i innymi zwierzakami.</p>
+      <button class="cat__pause" type="button" aria-label="Zatrzymaj animację w tle" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="ico-play" d="M8 5l11 7-11 7z"/></svg>
+      </button>
     </section>
   </main>
 
